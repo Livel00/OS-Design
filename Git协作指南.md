@@ -16,6 +16,8 @@
 
 ## 2. 第一步：仓库所有者完成初始化（只做一次）
 
+本次已经由所有者完成建库、初始提交并推送 `main`，三条远端功能分支也已从 `main` 建好。下面两步保留作为建库记录和以后重建仓库时的参考；日常开发直接从第 3 节开始。
+
 ### 2.1 在 GitHub 邀请另外两人
 
 1. 所有者打开 `https://github.com/Livel00/OS-Design`。
@@ -56,7 +58,7 @@ git push -u origin main
 
 目前没有 CI，暂时不要勾选“必须通过状态检查”，否则 PR 会一直等一个不存在的检查。所有者不要利用管理员权限绕过自己定的规则。
 
-## 3. 另外两位成员首次克隆并建立各自分支
+## 3. 另外两位成员首次克隆并切换到自己的分支
 
 被邀请的成员，以及换了电脑的老成员，只需克隆这个 GitHub 仓库：
 
@@ -68,23 +70,18 @@ git config user.name "你的 GitHub 用户名或真实姓名"
 git config user.email "你的 GitHub 邮箱"
 ```
 
-在开始干活前，每人只创建一次**自己的**功能分支并推送到远端：
+三条远端分支 `feature/task1-resource-model`、`feature/task2-banker-recovery`、`feature/task3-gui-tests` 已经由所有者从 `main` 建好并推送到 GitHub。每位成员克隆后，只切换到**自己的**那一条，Git 会自动建立与远端同名的本地跟踪分支：
 
 ```bash
-# 成员 A —— 任务 1
-git switch -c feature/task1-resource-model
-git push -u origin feature/task1-resource-model
-
-# 成员 B —— 任务 2
-git switch -c feature/task2-banker-recovery
-git push -u origin feature/task2-banker-recovery
-
-# 成员 C —— 任务 3
-git switch -c feature/task3-gui-tests
-git push -u origin feature/task3-gui-tests
+# 成员 A：任务 1
+git switch feature/task1-resource-model
+# 成员 B：任务 2
+git switch feature/task2-banker-recovery
+# 成员 C：任务 3
+git switch feature/task3-gui-tests
 ```
 
-**每个成员只运行自己对应的那一条 `switch` 和 `push`**，不要把三种分支都建在自己电脑上。`-u` 把本地分支和同名远端分支关联，之后在这个分支里直接 `git push` 即可。所有者也在自己的项目目录里创建自己负责的那一条。
+**每个成员只运行自己对应的那一条 `switch`**。已经建立好的分支不要再用 `git switch -c` 创建同名分支，也不要重新推送一次初始提交。切换后 `git status` 应显示 `Your branch is up to date with 'origin/feature/...'`，之后在这个分支里直接 `git push` 即可。所有者也在自己的项目目录里切换到负责的那一条。
 
 如果 `git push` 报远端不存在或找不到仓库：先确认所有者已经完成 `git push -u origin main`，并确认自己是已接受邀请的合作者；并核对仓库地址确实是 `Livel00/OS-Design`。如果仓库尚未真正建好，先在 GitHub 创建空仓库，不要勾选自动生成 README，否则初始推送还需要先整合远程提交。
 
