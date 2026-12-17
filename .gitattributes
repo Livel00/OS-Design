@@ -1,0 +1,19 @@
+# 文本文件在仓库中统一使用 LF；检出时由 Git 按平台处理。
+* text=auto
+
+# 课程文档、图片和演示视频按二进制保存，不做换行转换。
+*.doc binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.avi binary
+*.mov binary
+
+# 脚本换行风格
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf

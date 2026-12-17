@@ -1,0 +1,74 @@
+# ---------- C / C++ 编译产物 ----------
+build/
+out/
+bin/
+obj/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+.cache/
+compile_commands.json
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+*.app
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.gch
+*.pch
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+*.pro.user
+*.pro.user.*
+
+# ---------- Rust 编译产物 ----------
+target/
+**/*.rs.bk
+
+# ---------- IDE / 编辑器本地文件 ----------
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+
+# ---------- 日志、临时文件和系统文件 ----------
+*.log
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 本地环境与密钥 ----------
+.env
+.env.*
+!.env.example
+
+# ---------- 大型演示视频和压缩包 ----------
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+*.webm
+*.zip
+*.7z
+*.rar
